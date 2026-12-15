@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solvio privacy policy</title>
+<style>
+  :root { --ink:#1F4E5F; --paper:#F6F4EF; --text:#1d2327; --muted:#5b6770; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--paper); color:var(--text); }
+  main { max-width:720px; margin:0 auto; padding:40px 20px 72px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:600; color:var(--ink); margin-bottom:28px; }
+  .mark { width:32px; height:32px; border-radius:9px; background:var(--ink); position:relative; }
+  .mark::after { content:""; position:absolute; width:8px; height:8px; border-radius:50%; background:#E8A33D; right:5px; bottom:6px; }
+  h1 { font-size:30px; line-height:1.2; margin:0 0 6px; }
+  h2 { font-size:20px; margin:32px 0 8px; color:var(--ink); }
+  .muted { color:var(--muted); }
+  table { border-collapse:collapse; width:100%; margin:8px 0; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid #e1ddd2; }
+  th { background:#efece4; }
+  a { color:var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><div class="mark" aria-hidden="true"></div>Solvio</div>
+  <h1>Privacy policy</h1>
+  <p class="muted">Last updated: 13 December 2026</p>
+
+  <p>Solvio is a campus app that schools, colleges and universities run on <strong>their own server</strong>. When you use Solvio, your data goes to your institution's Solvio server, and nowhere else, except for the limited cases below. Solvio has no ads, no analytics and no tracking.</p>
+
+  <h2>Who is responsible for your data</h2>
+  <p>Solvio has two kinds of account, kept completely apart. An <strong>institution account</strong> belongs to your college or university. A <strong>personal account</strong> is yours alone: it belongs to no institution, and nothing in it is shared with one.</p>
+  <p>For an institution account, your <strong>institution</strong> runs the server your app connects to and decides how long it keeps academic records. For questions about your records, contact your institution's Solvio administrator.</p>
+  <p>The app itself is published by <strong>[Publisher name]</strong>. Contact: <strong>[publisher email address]</strong>. The publisher does not receive or store your data.</p>
+
+  <h2>What Solvio stores and why</h2>
+  <table>
+    <tr><th>Data</th><th>Why</th></tr>
+    <tr><td>Name, email, role (student, teacher or admin), department, year, and your student or staff ID</td><td>To sign you in and show you the right classes, people and tools. Your ID is masked on screen until you tap to reveal it.</td></tr>
+    <tr><td>Password</td><td>Stored only as a one-way hash (BCrypt); nobody can read it.</td></tr>
+    <tr><td>Courses, timetable, attendance and marks</td><td>Entered by your teachers and institution so you can see your academic progress. Students see only their own; teachers see only the courses they teach.</td></tr>
+    <tr><td>Posts, comments, messages, polls, events, club activity and lost &amp; found listings (including photos you add)</td><td>To share them with the people you chose. Anonymous posts are hidden from other students, but moderators can see the author to deal with abuse.</td></tr>
+    <tr><td>Notes, tasks, files, habits, focus sessions, saved places, saved routes and recent searches</td><td>Your own tools. Only you can see them. Files you share into a group are visible to that group's members.</td></tr>
+    <tr><td>Personal accounts: your own courses, marks, attendance counts, class times and grading rules</td><td>So the app can work out your grades, GPA and attendance. Only you can see them; no institution can.</td></tr>
+    <tr><td>Notifications</td><td>Your inbox of class changes, announcements and replies.</td></tr>
+    <tr><td>Profile picture</td><td>None is uploaded or stored. You appear with a picture generated from your account ID, or your initials, as your institution chooses.</td></tr>
+    <tr><td>Administrators: 2-step sign-in key and activity log</td><td>To protect the admin area. The log records each admin change with the time and network address it came from.</td></tr>
+  </table>
+
+  <h2>Location, camera and notifications</h2>
+  <ul>
+    <li><strong>Location:</strong> if you allow it, Solvio uses your phone's GPS to show where you are on the campus map and to guide you while you walk, only while the app is open. Your GPS position stays on your phone: it is not sent to the server, stored or shared. Indoors you can scan a QR sign or pick a place instead; that position also stays on your phone. Map pictures are loaded from OpenStreetMap's tile servers (or your institution's own), which see which map area is shown, as any website would. If you switch on "Count me in how busy" (off unless you choose it), a check-in is sent to show how busy a building is, <strong>without your name or account</strong>, and deleted after three hours.</li>
+    <li><strong>Camera:</strong> used only to scan campus QR signs. Images are processed on your phone and never uploaded. On Android, the scanner uses Google's ML Kit, which runs on the device; Google may receive basic diagnostic and usage information about the scanner (not images). See <a href="https://developers.google.com/ml-kit/terms">Google's ML Kit terms</a>.</li>
+    <li><strong>Photos and files:</strong> only the ones you choose to upload are sent, to your institution's server.</li>
+    <li><strong>Notifications:</strong> class and deadline reminders are scheduled on your phone from your timetable. For news from your institution while the app is closed, your phone checks your institution's server every so often. If you turn on instant alerts on Android, your institution's server keeps your phone's push address (for example from the ntfy app) and sends it only a "check now" signal with no content; your phone then fetches the news from your institution. On iPhone, notifications are delivered through Apple's push service, so Apple handles their title and text in transit, and your institution's server keeps your device's push token. Push addresses and tokens are deleted when you sign out.</li>
+  </ul>
+
+  <h2>Sharing</h2>
+  <p>Your data is not sold, rented or shared with advertisers or data brokers. It is shown only to the people described above (you, your teachers, the members of groups you are in, and your institution's administrators), and disclosed otherwise only if the law requires it.</p>
+
+  <h2>Security</h2>
+  <p>The app connects to your institution's server only over encrypted connections (HTTPS). Sign-in tokens are stored on your phone and are not included in phone backups. "Sign out on all devices" in your profile ends every session at once.</p>
+
+  <h2>How long data is kept, and deleting your account</h2>
+  <p>Your data is kept while your account exists. You can delete your account at any time, in the app under <strong>Profile → Delete my account</strong>, or on the web at <a href="/account/delete.html">/account/delete.html</a> on your institution's Solvio server.</p>
+  <p>Deleting your account immediately and permanently removes your name, email, ID, sign-in, notes, tasks, files, habits, focus history, saved places, routes, searches and notifications. Official academic records (marks and attendance) stay with your institution without your name, because institutions are required to keep them. Posts and messages in shared spaces stay, shown as "Deleted user".</p>
+
+  <h2>Children</h2>
+  <p>Solvio is meant for students and staff of educational institutions. If your institution uses Solvio with students under the age of digital consent in your country, the institution is responsible for getting any consent required by law.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the date at the top will change, and significant changes will be announced in the app.</p>
+</main>
+</body>
+</html>

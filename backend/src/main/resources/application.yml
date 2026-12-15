@@ -1,0 +1,85 @@
+spring:
+  application:
+    name: solvio
+  # Dev default: a file-based H2 database in ./data, so accounts and data survive restarts.
+  # It starts with the real institution catalogue and nothing else (no sample people or data).
+  # Production: run with --spring.profiles.active=prod and supply the DB_* env vars (PostgreSQL).
+  datasource:
+    url: jdbc:h2:file:./data/quad;AUTO_SERVER=TRUE;NON_KEYWORDS=DAY
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 16MB
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+  error:
+    include-message: always
+
+campus:
+  auth:
+    # HMAC secret for session tokens. Set CAMPUS_JWT_SECRET in production; if empty, a random
+    # secret is generated once and stored in ./data/token.secret.
+    jwt-secret: ${CAMPUS_JWT_SECRET:}
+    token-days: 30
+  # Test data is only ever created by the "demo" profile below (used by the automated checks).
+  seed-demo: false
+  data-dir: ./data
+  reports:
+    routing-confirmations: 2     # distinct people needed before routes avoid a reported path/elevator
+    rate-limit-per-10-min: 8     # per user
+  uploads:
+    max-file-bytes: 10485760     # 10 MB per file in the personal file locker
+    max-photo-bytes: 1500000     # lost & found photos
+  # Email for 6-digit verification codes, through your own SMTP server or mailbox (for example a
+  # school mail server, or a Gmail address with an app password). Set these as environment variables.
+  mail:
+    host: ${SOLVIO_MAIL_HOST:}
+    port: ${SOLVIO_MAIL_PORT:587}
+    username: ${SOLVIO_MAIL_USERNAME:}
+    password: ${SOLVIO_MAIL_PASSWORD:}
+    from: ${SOLVIO_MAIL_FROM:}
+    dev-log: false
+
+---
+# TEST ONLY: --spring.profiles.active=demo runs against a separate database (./data-demo) holding one
+# fictional institution and sample accounts, for scripts/smoke_test.py and scripts/separation_test.py.
+spring:
+  config:
+    activate:
+      on-profile: demo
+  datasource:
+    url: jdbc:h2:file:./data-demo/quad;AUTO_SERVER=TRUE;NON_KEYWORDS=DAY
+campus:
+  seed-demo: true
+  data-dir: ./data-demo
+  # Test only: with no mail server set, messages are written to the server log instead.
+  mail:
+    dev-log: true
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/${DB_NAME:solvio}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: ${DB_DDL:update}
+campus:
+  seed-demo: false

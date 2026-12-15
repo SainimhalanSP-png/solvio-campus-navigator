@@ -1,0 +1,50 @@
+name: solvio
+description: "Solvio — campus navigation, academics and community for any school, college or university."
+publish_to: 'none'
+version: 2.0.0+2
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.6.1
+
+  # Our own backend (Spring Boot REST + WebSocket) and on-device storage
+  http: ^1.2.2
+  web_socket_channel: ^3.0.1
+  shared_preferences: ^2.3.3
+
+  # Real-world map and live location (OpenStreetMap tiles; no Google or Firebase services)
+  flutter_map: ^8.2.0
+  latlong2: ^0.9.1
+  geolocator: ^14.0.0
+
+  # Device features
+  mobile_scanner: ^7.0.0          # QR checkpoints for indoor positioning
+  file_picker: ^10.0.0            # file locker uploads, lost & found photos
+  url_launcher: ^6.3.1            # phone calls, event registration links, calendar feed
+
+  # Formatting
+  intl: ^0.20.2
+
+  # Local reminders (pinned to 19.x: 20+ changed to named parameters)
+  flutter_local_notifications: ^19.0.0
+  timezone: ^0.10.0
+  flutter_timezone: ^4.1.0
+  material_ui: ^1.13.0
+  unifiedpush: ^6.2.1
+  qr_flutter: ^4.1.0
+  crypto: ^3.0.6
+  webcrypto: ^0.6.4          # AES-256-GCM + PBKDF2 via BoringSSL (already used by the push library)                  # SHA-256/HMAC for the end-to-end encrypted vault (already a dependency of other packages)
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

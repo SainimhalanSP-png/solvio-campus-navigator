@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete your Solvio account</title>
+<style>
+  :root { --ink:#1F4E5F; --paper:#F6F4EF; --danger:#B3261E; --text:#1d2327; --muted:#5b6770; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--paper); color:var(--text); }
+  main { max-width:560px; margin:0 auto; padding:40px 20px 64px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:600; color:var(--ink); margin-bottom:28px; }
+  .mark { width:32px; height:32px; border-radius:9px; background:var(--ink); position:relative; }
+  .mark::after { content:""; position:absolute; width:8px; height:8px; border-radius:50%; background:#E8A33D; right:5px; bottom:6px; }
+  h1 { font-size:28px; line-height:1.2; margin:0 0 12px; }
+  .card { background:#fff; border:1px solid #e4e0d6; border-radius:14px; padding:20px; margin:20px 0; }
+  ul { padding-left:20px; margin:8px 0; }
+  label { display:block; font-weight:600; margin:14px 0 6px; }
+  input, select { width:100%; padding:12px; border:1px solid #c9c4b8; border-radius:10px; font:inherit; }
+  input:focus { outline:2px solid var(--ink); outline-offset:1px; }
+  .check { display:flex; gap:10px; align-items:flex-start; margin-top:16px; font-weight:400; }
+  .check input { width:auto; margin-top:5px; }
+  button { margin-top:20px; width:100%; padding:14px; border:0; border-radius:10px; background:var(--danger); color:#fff; font:600 16px system-ui,sans-serif; cursor:pointer; }
+  button:disabled { opacity:.55; cursor:default; }
+  .msg { margin-top:16px; padding:12px; border-radius:10px; display:none; }
+  .msg.err { display:block; background:#fdecea; color:#7a1c16; }
+  .msg.ok { display:block; background:#e8f3ec; color:#1e5634; }
+  .muted { color:var(--muted); font-size:14px; }
+  fieldset { border:0; padding:0; margin:0; }
+  .seg { display:flex; gap:8px; }
+  .seg label { flex:1; margin:0; padding:12px; border:1px solid #c9c4b8; border-radius:10px; font-weight:500; display:flex; gap:8px; align-items:center; cursor:pointer; }
+  .seg input { width:auto; }
+  .seg label:has(input:checked) { border-color:var(--ink); background:#eef3f5; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><div class="mark" aria-hidden="true"></div>Solvio</div>
+  <h1>Delete your Solvio account</h1>
+  <p>You can do this from inside the app too: <strong>Profile → Delete my account</strong>. This page is for when you no longer have the app.</p>
+
+  <div class="card">
+    <strong>What gets deleted, straight away and permanently</strong>
+    <ul>
+      <li>Your name, email, ID number and sign-in</li>
+      <li>For a personal account: all your courses, marks, attendance and class times</li>
+      <li>Your notes, tasks, files, habits and focus history</li>
+      <li>Saved places, saved routes, searches and notifications</li>
+    </ul>
+    <strong>What an institution keeps (institution accounts only)</strong>
+    <ul>
+      <li>Official academic records (marks and attendance), no longer linked to your name, because the institution is required to keep them</li>
+      <li>Posts, messages and lost &amp; found listings you wrote in shared spaces, shown as "Deleted user"</li>
+    </ul>
+    <p class="muted">Nothing is kept in backups beyond your institution's normal backup cycle.</p>
+  </div>
+
+  <form id="f" class="card" autocomplete="on">
+    <fieldset>
+      <legend style="font-weight:600;margin-bottom:6px">Which account?</legend>
+      <div class="seg">
+        <label><input type="radio" name="space" value="institution" checked> With an institution</label>
+        <label><input type="radio" name="space" value="personal"> Personal</label>
+      </div>
+    </fieldset>
+    <div id="instBox">
+      <label for="instq">Institution</label>
+      <input id="instq" type="search" placeholder="Search by name or city" autocomplete="off">
+      <select id="inst" aria-label="Choose your institution" style="margin-top:8px"></select>
+    </div>
+    <label for="email" id="emailLabel">Institution email or ID</label>
+    <input id="email" type="text" required autocomplete="username">
+    <label for="password">Password</label>
+    <input id="password" type="password" required autocomplete="current-password">
+    <label class="check"><input id="sure" type="checkbox" required> I understand this can't be undone.</label>
+    <button id="go" type="submit">Delete my account</button>
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    <p class="muted">Forgot your password? For an institution account, ask its Solvio administrator to delete the account for you.</p>
+  </form>
+</main>
+<script>
+  const f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  function show(kind, text) { msg.className = 'msg ' + kind; msg.textContent = text; }
+  async function call(path, body, token) {
+    const r = await fetch('/api/v1' + path, {
+      method: 'POST',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {}),
+      body: JSON.stringify(body)
+    });
+    const text = await r.text();
+    let data = null; try { data = text ? JSON.parse(text) : null; } catch (_) {}
+    if (!r.ok) throw new Error((data && (data.message || data.error)) || 'Something went wrong (' + r.status + ')');
+    return data;
+  }
+  const instBox = document.getElementById('instBox'), inst = document.getElementById('inst'), instq = document.getElementById('instq');
+  const emailInput = document.getElementById('email'), emailLabel = document.getElementById('emailLabel');
+  const space = () => document.querySelector('input[name=space]:checked').value;
+  function syncSpace() {
+    const personal = space() === 'personal';
+    instBox.hidden = personal;
+    inst.required = !personal;
+    emailLabel.textContent = personal ? 'Email' : 'Institution email or ID';
+    emailInput.type = personal ? 'email' : 'text';
+  }
+  document.querySelectorAll('input[name=space]').forEach(r => r.addEventListener('change', syncSpace));
+  let timer = null;
+  async function loadInstitutions(q) {
+    try {
+      const r = await fetch('/api/v1/institutions' + (q ? '?q=' + encodeURIComponent(q) : ''));
+      const list = r.ok ? await r.json() : [];
+      inst.replaceChildren(...(list.length ? list : [{ id: '', name: 'No institutions found' }]).map(i => {
+        const o = document.createElement('option');
+        o.value = i.id;
+        o.textContent = i.name + ([i.city, i.region, i.country].filter(Boolean).length ? ' — ' + [i.city, i.region, i.country].filter(Boolean).join(', ') : '');
+        return o;
+      }));
+    } catch (_) { /* leave the list as it is */ }
+  }
+  instq.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => loadInstitutions(instq.value.trim()), 250); });
+  syncSpace();
+  loadInstitutions('');
+
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    go.disabled = true; msg.className = 'msg';
+    const email = document.getElementById('email').value.trim(), password = document.getElementById('password').value;
+    try {
+      if (space() !== 'personal' && !inst.value) throw new Error('Choose your institution.');
+      const s = await call('/auth/login', space() === 'personal'
+        ? { space: 'personal', email, password }
+        : { institutionId: inst.value, identifier: email, password });
+      await call('/auth/delete-account', { password }, s.token);
+      f.reset();
+      show('ok', 'Your account has been deleted. You have been signed out on every device.');
+    } catch (err) {
+      show('err', err.message);
+      go.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

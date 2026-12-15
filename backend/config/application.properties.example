@@ -1,0 +1,11 @@
+# Copy this file to application.properties (in this same folder) and fill it in.
+# application.properties is kept out of git, so your password never leaves this computer.
+
+# Email for 6-digit sign-up and sign-in codes.
+# Gmail: turn on 2-step verification for the account, then create an app password at
+# https://myaccount.google.com/apppasswords and paste it below (not your normal password).
+campus.mail.host=smtp.gmail.com
+campus.mail.port=587
+campus.mail.username=you@example.com
+campus.mail.password=
+campus.mail.from=Solvio <you@example.com>
