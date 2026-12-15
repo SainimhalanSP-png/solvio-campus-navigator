@@ -98,3 +98,7 @@ app/       Flutter · Riverpod · runs on web, Android, iOS
 ```
 
 Start with **[SETUP.md](SETUP.md)**. It covers running both parts, the real institution list, the test-only demo profile, setting up your own campus and its real map and the known limits.
+
+## License
+
+Released under the [MIT License](LICENSE).
